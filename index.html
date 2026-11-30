@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143e33">
+  <meta name="description" content="Ein digitaler Adventskalender mit drei winterlichen Denkspielen pro Tag.">
+  <title>Adventsknobeln</title>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./puzzles.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#" aria-label="Adventsknobeln, Kalenderübersicht"><span aria-hidden="true">❋</span> Adventsknobeln</a>
+      <button class="quiet-button" id="show-rules" type="button">Spielregeln</button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <p class="preview-banner" id="preview-banner" hidden>Vorschau · Alle Türchen sind zum Ausprobieren geöffnet.</p>
+    <div id="calendar-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">1.–24. Dezember</p>
+          <h1 id="hero-title">Advents&shy;knobeln</h1>
+          <p>Drei kleine Denkspiele hinter jedem Türchen.</p>
+          <button type="button" class="hero-button" id="start-button" hidden>Heutiges Türchen öffnen</button>
+          <p id="opening-message" class="opening-message" hidden></p>
+        </div>
+      </section>
+      <section class="calendar" aria-labelledby="calendar-title">
+        <div class="section-heading">
+          <h2 id="calendar-title">Die Türchen</h2>
+          <span id="calendar-progress"></span>
+        </div>
+        <div class="doors" id="doors"></div>
+      </section>
+      <section class="game-guide" aria-label="Die drei Spiele">
+        <article><span class="game-icon trail-icon" aria-hidden="true">⌇</span><div><h3>Schneespur</h3><p>Zieh einen Weg durch alle Felder.</p></div></article>
+        <article><span class="game-icon lights-icon" aria-hidden="true">☾</span><div><h3>Winterlichter</h3><p>Bring Mond und Kerze ins Gleichgewicht.</p></div></article>
+        <article><span class="game-icon stars-icon" aria-hidden="true">✦</span><div><h3>Sternenfelder</h3><p>Finde einen Platz für jeden Stern.</p></div></article>
+      </section>
+    </div>
+    <section class="day-view" id="day-view" aria-labelledby="day-title" hidden>
+      <a class="back-link" href="#">Zum Kalender</a>
+      <div class="day-heading">
+        <div>
+          <p class="eyebrow" id="day-date"></p>
+          <h1 id="day-title" tabindex="-1"></h1>
+        </div>
+        <p id="day-progress"></p>
+      </div>
+      <div class="play-layout">
+        <nav class="game-selector" aria-label="Spiele für dieses Türchen" id="game-selector"></nav>
+        <article class="play-card" aria-labelledby="game-title">
+          <h2 id="game-title"></h2>
+          <p id="game-instruction" class="game-instruction"></p>
+          <div id="game-tools" class="game-tools" hidden></div>
+          <div id="board" class="board"></div>
+          <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+          <div class="game-actions">
+            <div class="game-actions-secondary">
+              <button type="button" id="undo" class="quiet-button">Zurück</button>
+              <button type="button" id="reset" class="quiet-button">Neu starten</button>
+              <button type="button" id="hint" class="quiet-button">Tipp</button>
+            </div>
+            <button type="button" id="check" class="primary-button">Prüfen</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="rules">
+    <div class="rules-title">
+      <h2>Spielregeln</h2>
+      <form method="dialog"><button type="submit" class="close-button" aria-label="Spielregeln schließen">×</button></form>
+    </div>
+    <div class="rules-list">
+      <section><h3>Schneespur</h3><p>Beginne bei 1. Ziehe die Spur durch waagerecht oder senkrecht benachbarte Felder und besuche die Zahlen der Reihe nach. Jedes Feld ist genau einmal dran. Durch dicke Trennlinien führt kein Weg. Du kannst ziehen oder einzelne Felder antippen. Tippe auf einen Teil der Spur, um bis dorthin zurückzugehen.</p></section>
+      <section><h3>Winterlichter</h3><p>Setze in jede Zeile und Spalte drei Kerzen und drei Monde. Drei gleiche Symbole direkt hintereinander sind tabu. Bei <b>=</b> gehören zwei gleiche Symbole nebeneinander, bei <b>×</b> zwei verschiedene. Antippen wechselt zwischen Kerze, Mond und leer.</p></section>
+      <section><h3>Sternenfelder</h3><p>Setze je einen Stern in jede Zeile, jede Spalte und jedes farbige Gebiet. Sterne dürfen sich auch über Eck nicht berühren. Mit dem Werkzeug „Feld markieren“ kannst du Felder ausschließen.</p></section>
+    </div>
+  </dialog>
+  <noscript><p class="no-script">Aktiviere JavaScript im Browser, um die Türchen und Spiele zu öffnen.</p></noscript>
+</body>
+</html>
